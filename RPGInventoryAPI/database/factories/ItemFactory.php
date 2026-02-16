@@ -51,6 +51,15 @@ class ItemFactory extends Factory
         });
     }
 
+    public function weapon(): self
+    {
+        return $this->state(function () {
+            return [
+                'slot' => 'weapon',
+            ];
+        });
+    }
+
     public function head(): self
     {
         return $this->state(function () {
@@ -65,6 +74,15 @@ class ItemFactory extends Factory
         return $this->state(function () {
             return [
                 'slot' => 'body',
+            ];
+        });
+    }
+
+    public function nullable(): self
+    {
+        return $this->state(function () {
+            return [
+                'slot' => 'nullable',
             ];
         });
     }
