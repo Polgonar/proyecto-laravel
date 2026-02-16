@@ -24,6 +24,7 @@ class ItemFactory extends Factory
         ];
     }
 
+    // GENERAR ITEM DE TIPO WEAPONS
     public function weapons(): self
     {
         return $this->state(function () {
@@ -33,6 +34,7 @@ class ItemFactory extends Factory
         });
     }
 
+    // GENERAR ITEM DE TIPO ARMOR
     public function armor(): self
     {
         return $this->state(function () {
@@ -42,6 +44,7 @@ class ItemFactory extends Factory
         });
     }
 
+    // GENERAR ITEM DE TIPO CONSUMABLE
     public function consumable(): self
     {
         return $this->state(function () {
@@ -51,6 +54,7 @@ class ItemFactory extends Factory
         });
     }
 
+    // GENERAR ITEM EN SLOT WEAPON
     public function weapon(): self
     {
         return $this->state(function () {
@@ -60,6 +64,7 @@ class ItemFactory extends Factory
         });
     }
 
+    // GENERAR ITEM EN SLOT HEAD
     public function head(): self
     {
         return $this->state(function () {
@@ -69,6 +74,7 @@ class ItemFactory extends Factory
         });
     }
 
+    // GENERAR ITEM EN SLOT BODY
     public function body(): self
     {
         return $this->state(function () {
@@ -78,6 +84,7 @@ class ItemFactory extends Factory
         });
     }
 
+    // GENERAR ITEM EN SLOT NULLABLE
     public function nullable(): self
     {
         return $this->state(function () {
