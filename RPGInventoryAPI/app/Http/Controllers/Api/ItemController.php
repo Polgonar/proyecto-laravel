@@ -44,15 +44,26 @@ class ItemController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Item $item)
     {
-        //
+        $data = $request->only([
+            'name',
+            'type',
+            'slot',
+            'power',
+        ]);
+
+        $item->update($data);
+
+        return response()->json([
+            'message' => 'Item updated'
+        ]);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Item $item)
     {
         //
     }

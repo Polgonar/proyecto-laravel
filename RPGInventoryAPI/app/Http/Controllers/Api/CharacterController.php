@@ -53,7 +53,9 @@ class CharacterController extends Controller
 
         $character->update($data);
 
-        return response()->json($character);
+        return response()->json([
+            'message' => 'Character updated'
+        ]);
     }
 
     /**

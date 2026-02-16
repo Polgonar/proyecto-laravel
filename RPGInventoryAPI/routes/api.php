@@ -22,3 +22,4 @@ Route::delete('/characters/{character}', [CharacterController::class, 'destroy']
 Route::get('/items', [ItemController::class, 'index']);                            // Ver ITEMS
 Route::get('/items/{item}', [ItemController::class, 'show']);                      // Ver ITEM por su id
 Route::post('/items', [ItemController::class, 'store']);                           // Crear ITEM
+Route::put('/items/{item}', [ItemController::class, 'update']);                    // Actualizar ITEM por id
