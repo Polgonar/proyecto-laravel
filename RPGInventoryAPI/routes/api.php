@@ -10,6 +10,8 @@ Route::get('/welcome', function () {
 });
 
 // CHARACTER
-Route::get('/characters', [CharacterController::class, 'index']);       // Ver CHARACTERS de USER
-Route::get('/characters/{character}', [CharacterController::class, 'show']);   // Ver CHARACTERS por su id
-Route::post('/characters', [CharacterController::class, 'store']);      // Crear CHARACTER
+Route::get('/characters', [CharacterController::class, 'index']);               // Ver CHARACTERS de USER
+Route::get('/characters/{character}', [CharacterController::class, 'show']);    // Ver CHARACTERS por su id
+Route::post('/characters', [CharacterController::class, 'store']);              // Crear CHARACTER
+Route::put('/characters/{character}', [CharacterController::class, 'update']);  // Actualizar CHARACTER por id
+

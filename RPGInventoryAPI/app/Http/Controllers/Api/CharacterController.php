@@ -43,9 +43,16 @@ class CharacterController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Character $character)
     {
-        //
+        $data = $request->only([
+            'name',
+            'level',
+        ]);
+
+        $character->update($data);
+
+        return response()->json($character);
     }
 
     /**
