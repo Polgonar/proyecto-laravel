@@ -4,6 +4,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/welcome', function () {
     return response()->json([
-        'message' => 'Welcome to RPG Inventory API, by Jordi Ros Y Pol González'
+        'message' => 'Welcome to RPG Inventory API, by Jordi Ros and Pol González'
     ]);
 });
