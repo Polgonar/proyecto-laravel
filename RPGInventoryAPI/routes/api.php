@@ -2,7 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\CharacterController;
+use App\Http\Controllers\Api\ItemController;
 
+// API TEST
 Route::get('/welcome', function () {
     return response()->json([
         'message' => 'Welcome to RPG Inventory API, by Jordi Ros and Pol González'
@@ -16,3 +18,7 @@ Route::post('/characters', [CharacterController::class, 'store']);              
 Route::put('/characters/{character}', [CharacterController::class, 'update']);     // Actualizar CHARACTER por id
 Route::delete('/characters/{character}', [CharacterController::class, 'destroy']); // Eliminar CHARACTER por id
 
+// ITEM
+Route::get('/items', [ItemController::class, 'index']);                            // Ver ITEMS
+Route::get('/items/{item}', [ItemController::class, 'show']);                      // Ver ITEM por su id
+Route::post('/items', [ItemController::class, 'store']);                           // Crear ITEM

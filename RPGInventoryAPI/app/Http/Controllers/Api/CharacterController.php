@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Api;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Character;
-use app\Http\Requests\StoreCharacterRequest;
 
 class CharacterController extends Controller
 {
@@ -25,6 +24,7 @@ class CharacterController extends Controller
         $data = $request->only([
             'name',
             'level',
+            //'user_id',
         ]);
 
         $character = Character::create($data);
@@ -48,6 +48,7 @@ class CharacterController extends Controller
         $data = $request->only([
             'name',
             'level',
+            //'user_id',
         ]);
 
         $character->update($data);
