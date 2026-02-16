@@ -9,4 +9,7 @@ Route::get('/welcome', function () {
     ]);
 });
 
-Route::get('/characters', [CharacterController::class, 'index']);
+// CHARACTER
+Route::get('/characters', [CharacterController::class, 'index']);       // Ver CHARACTERS de USER
+Route::get('/characters/{character}', [CharacterController::class, 'show']);   // Ver CHARACTERS por su id
+Route::post('/characters', [CharacterController::class, 'store']);      // Crear CHARACTER

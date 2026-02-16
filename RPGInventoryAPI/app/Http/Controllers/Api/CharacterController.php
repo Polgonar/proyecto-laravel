@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Character;
+use app\Http\Requests\StoreCharacterRequest;
 
 class CharacterController extends Controller
 {
@@ -21,15 +22,22 @@ class CharacterController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $data = $request->only([
+            'name',
+            'level',
+        ]);
+
+        $character = Character::create($data);
+
+        return response()->json($character, 201);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Character $character)
     {
-        //
+        return $character;
     }
 
     /**
