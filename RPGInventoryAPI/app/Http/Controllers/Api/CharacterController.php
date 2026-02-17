@@ -21,13 +21,11 @@ class CharacterController extends Controller
      */
     public function store(Request $request)
     {
-        $data = $request->only([
-            'name',
-            'level',
-            //'user_id',
+        $character = Character::create([
+            'name' => $request->name,
+            'level' => $request->level,
+            'user_id' => auth()->id(),
         ]);
-
-        $character = Character::create($data);
 
         return response()->json($character, 201);
     }

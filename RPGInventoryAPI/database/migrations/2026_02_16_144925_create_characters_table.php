@@ -15,11 +15,12 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->integer('level');
-/*
+
             $table->foreignId('user_id')
+                ->nullable() // GPT
                 ->constrained('users')
                 ->nullOnDelete();
-*/
+
             $table->timestamps();
         });
     }
