@@ -20,7 +20,24 @@ class CharacterFactory extends Factory
         return [
             'name' => $this->faker->name(),
             'level' => $this->faker->numberBetween(1, 100),
-            'user_id' => User::inRandomOrder()->first()->id,
+
+            // ------------ CHAT GPT -----------------
+            'user_id' => User::where('role', 'player')
+                ->inRandomOrder()
+                ->value('id'),
+            // ---------------------------------------
         ];
     }
+
+    // DETERMINAR USUARIO DEL CHARACTER
+    // ----------------------- CHAT GPT ----------------------------
+    public function userId(int $id): self
+    {
+        return $this->state(function (array $attributes) use ($id) {
+            return [
+                'user_id' => $id,
+            ];
+        });
+    }
+    // -------------------------------------------------------------
 }

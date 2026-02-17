@@ -21,16 +21,14 @@ class ItemController extends Controller
      */
     public function store(Request $request)
     {
-        $data = $request->only([
-            'name',
-            'type',
-            'slot',
-            'power',
+        $character = Character::create([
+            'name' => $request->name,
+            'type' => $request->type,
+            'slot' => $request->slot,
+            'power' => $request->power,
         ]);
 
-        $item = Item::create($data);
-
-        return response()->json($item, 201);
+        return response()->json($character, 201);
     }
 
     /**
@@ -46,18 +44,14 @@ class ItemController extends Controller
      */
     public function update(Request $request, Item $item)
     {
-        $data = $request->only([
-            'name',
-            'type',
-            'slot',
-            'power',
+        $character = Character::update([
+            'name' => $request->name,
+            'type' => $request->type,
+            'slot' => $request->slot,
+            'power' => $request->power,
         ]);
 
-        $item->update($data);
-
-        return response()->json([
-            'message' => 'Item updated'
-        ]);
+        return response()->json($character, 201);
     }
 
     /**

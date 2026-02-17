@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\CharacterController;
 use App\Http\Controllers\Api\ItemController;
+use App\Http\Controllers\Api\InventoryController;
 
 // API TEST
 Route::get('/welcome', function () {
@@ -12,23 +13,23 @@ Route::get('/welcome', function () {
     ]);
 });
 
-// USER
-Route::get('/users', [UserController::class, 'index']);                             // Ver USERS
-Route::get('/users/{user}', [UserController::class, 'show']);                       // Ver USER por su id
-Route::post('/users', [UserController::class, 'store']);                            // Crear USER
-Route::put('/users/{user}', [UserController::class, 'update']);                     // Actualizar USER por id
-Route::delete('/users/{user}', [UserController::class, 'destroy']);                 // Eliminar USER por id
-
 // CHARACTER
-Route::get('/characters', [CharacterController::class, 'index']);                   // Ver CHARACTERS
-Route::get('/characters/{character}', [CharacterController::class, 'show']);        // Ver CHARACTER por su id
-Route::post('/characters', [CharacterController::class, 'store']);                  // Crear CHARACTER
-Route::put('/characters/{character}', [CharacterController::class, 'update']);      // Actualizar CHARACTER por id
-Route::delete('/characters/{character}', [CharacterController::class, 'destroy']);  // Eliminar CHARACTER por id
+Route::get('/characters', [CharacterController::class, 'index']);                     // Ver CHARACTERS
+Route::get('/characters/{character}', [CharacterController::class, 'show']);          // Ver CHARACTER por su id
+Route::post('/characters', [CharacterController::class, 'store']);                    // Crear CHARACTER
+Route::put('/characters/{character}', [CharacterController::class, 'update']);        // Actualizar CHARACTER por id
+Route::delete('/characters/{character}', [CharacterController::class, 'destroy']);    // Eliminar CHARACTER por id
 
 // ITEM
-Route::get('/items', [ItemController::class, 'index']);                             // Ver ITEMS
-Route::get('/items/{item}', [ItemController::class, 'show']);                       // Ver ITEM por su id
-Route::post('/items', [ItemController::class, 'store']);                            // Crear ITEM
-Route::put('/items/{item}', [ItemController::class, 'update']);                     // Actualizar ITEM por id
-Route::delete('/items/{item}', [ItemController::class, 'destroy']);                 // Eliminar Item por id
+Route::get('/items', [ItemController::class, 'index']);                               // Ver ITEMS
+Route::get('/items/{item}', [ItemController::class, 'show']);                         // Ver ITEM por su id
+Route::post('/items', [ItemController::class, 'store']);                              // Crear ITEM
+Route::put('/items/{item}', [ItemController::class, 'update']);                       // Actualizar ITEM por id
+Route::delete('/items/{item}', [ItemController::class, 'destroy']);                   // Eliminar Item por id
+
+// INVENTORY
+/*
+Route::get('/characters/{character}/inventory', [InventoryController::class, 'showInventory']); // INVENTORY calculado por movimientos
+Route::get('/characters/{character}/equipment', [InventoryController::class, 'showEquipment']); // ITEMS equipados por slot
+Route::post('/inventory-movements', [InventoryController::class, 'store']);                     // Guardar movimiento
+*/
