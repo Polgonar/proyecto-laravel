@@ -12,5 +12,11 @@ class Character extends Model
     protected $fillable = [
         'name',
         'level',
+        'user_id',
     ];
+
+    public function setUser()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 }

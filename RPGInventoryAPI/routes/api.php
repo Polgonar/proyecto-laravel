@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\CharacterController;
 use App\Http\Controllers\Api\ItemController;
 
@@ -10,6 +11,13 @@ Route::get('/welcome', function () {
         'message' => 'Welcome to RPG Inventory API, by Jordi Ros and Pol González'
     ]);
 });
+
+// USER
+Route::get('/users', [UserController::class, 'index']);                             // Ver USERS
+Route::get('/users/{user}', [UserController::class, 'show']);                       // Ver USER por su id
+Route::post('/users', [UserController::class, 'store']);                            // Crear USER
+Route::put('/users/{user}', [UserController::class, 'update']);                     // Actualizar USER por id
+Route::delete('/users/{user}', [UserController::class, 'destroy']);                 // Eliminar USER por id
 
 // CHARACTER
 Route::get('/characters', [CharacterController::class, 'index']);                   // Ver CHARACTERS
