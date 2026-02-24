@@ -38,8 +38,6 @@ Route::delete('/items/{item}', [ItemController::class, 'destroy']);             
 /* ----------- */
 
 // INVENTORY
-/*
 Route::get('/characters/{character}/inventory', [InventoryController::class, 'showInventory']); // INVENTORY calculado por movimientos
 Route::get('/characters/{character}/equipment', [InventoryController::class, 'showEquipment']); // ITEMS equipados por slot
 Route::post('/inventory-movements', [InventoryController::class, 'store']);                     // Guardar movimiento
-*/
