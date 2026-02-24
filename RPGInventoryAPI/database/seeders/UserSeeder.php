@@ -24,7 +24,7 @@ class UserSeeder extends Seeder
         ]);
 
         User::create([
-            'name' => 'Pol Gozalez',
+            'name' => 'Pol Gonzalez',
             'email' => 'polgonar@gmail.com',
             'password' => Hash::make('12345'),
             'role' => 'player',
@@ -39,9 +39,11 @@ class UserSeeder extends Seeder
 
         User::create([
             'name' => 'Noel Rubio',
-            'email' => 'Rubiox333@gmail.com',
+            'email' => 'rubiox333@gmail.com',
             'password' => Hash::make('12345'),
             'role' => 'player',
         ]);
+
+        //User::factory()->count(6)->create();
     }
 }

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->integer('level');
 
             $table->foreignId('user_id')
-                ->nullable() // GPT
+                ->nullable() // CHAT GPT
                 ->constrained('users')
                 ->nullOnDelete();
 

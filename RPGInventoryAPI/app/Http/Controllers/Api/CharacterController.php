@@ -13,7 +13,7 @@ class CharacterController extends Controller
      */
     public function index()
     {
-        return Character::all();
+        return Character::all(); // !! MOSTRAR CHARACTERS DE USUARIO ACTUAL !!
     }
 
     /**

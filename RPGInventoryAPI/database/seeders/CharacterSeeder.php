@@ -14,6 +14,8 @@ class CharacterSeeder extends Seeder
     public function run(): void
     {
         Character::query()->delete();
-        Character::factory()->count(6)->create();
+        Character::factory()->count(2)->userId(2)->create();
+        Character::factory()->count(2)->userId(3)->create();
+        Character::factory()->count(2)->userId(4)->create();
     }
 }

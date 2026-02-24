@@ -39,31 +39,4 @@ class UserController extends Controller
     {
         return $user;
     }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, User $user)
-    {
-        $user = User::update([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'role' => $request->role
-        ]);
-
-        return response()->json($user, 201);
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(User $user)
-    {
-        $user->delete();
-
-        return response()->json([
-            'message' => 'User deleted'
-        ]);
-    }
 }
