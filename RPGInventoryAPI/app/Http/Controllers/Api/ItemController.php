@@ -21,14 +21,14 @@ class ItemController extends Controller
      */
     public function store(Request $request)  // !! SOLO ADMINS !!
     {
-        $character = Character::create([
+        $item = Item::create([
             'name' => $request->name,
             'type' => $request->type,
             'slot' => $request->slot,
             'power' => $request->power,
         ]);
 
-        return response()->json($character, 201);
+        return response()->json($item, 201);
     }
 
     /**
@@ -44,14 +44,14 @@ class ItemController extends Controller
      */
     public function update(Request $request, Item $item)  // !! SOLO ADMINS !!
     {
-        $character = Character::update([
+        $item = Item::create([
             'name' => $request->name,
             'type' => $request->type,
             'slot' => $request->slot,
             'power' => $request->power,
         ]);
 
-        return response()->json($character, 201);
+        return response()->json($item, 201);
     }
 
     /**
