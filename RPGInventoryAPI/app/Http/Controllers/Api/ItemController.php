@@ -19,7 +19,7 @@ class ItemController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request)  // !! SOLO ADMINS !!
     {
         $character = Character::create([
             'name' => $request->name,
@@ -42,7 +42,7 @@ class ItemController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Item $item)
+    public function update(Request $request, Item $item)  // !! SOLO ADMINS !!
     {
         $character = Character::update([
             'name' => $request->name,
@@ -57,7 +57,7 @@ class ItemController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Item $item)
+    public function destroy(Item $item)  // !! SOLO ADMINS !!
     {
         $item->delete();
 
