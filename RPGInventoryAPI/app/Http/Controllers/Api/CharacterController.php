@@ -11,9 +11,9 @@ class CharacterController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return Character::all(); // !! MOSTRAR CHARACTERS DE USUARIO ACTUAL !!
+        return $request->user()->characters;
     }
 
     /**
