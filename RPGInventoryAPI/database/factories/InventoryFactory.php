@@ -60,4 +60,22 @@ class InventoryFactory extends Factory
             ];
         });
     }
+
+    public function characterID(int $id): self
+    {
+        return $this->state(function (array $attributes) use ($id) {
+            return [
+                'character_id' => $id,
+            ];
+        });
+    }
+
+    public function itemID(int $id): self
+    {
+        return $this->state(function (array $attributes) use ($id) {
+            return [
+                'item_id' => $id,
+            ];
+        });
+    }
 }
