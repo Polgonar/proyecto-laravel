@@ -21,8 +21,14 @@ class InventoryController extends Controller
     }
 
     // Guardar movimiento
-    public function store()
+    public function store(Request $request)
     {
-        //
+        $inventory = Inventory::create([
+            'character_id' => auth()->id(),
+            'item_id' => auth()->id(),
+            'type' => $request->type,
+        ]);
+
+        return response()->json($inventory, 201);
     }
 }
