@@ -13,7 +13,15 @@ class CharacterController extends Controller
      */
     public function index(Request $request)
     {
-        return $request->user()->characters;
+        // ----------- CHAT GPT -----------
+        $user = $request->user();
+
+        if ($user->role === 'admin') {
+            return Character::all();
+        }
+
+        return $user->characters;
+        // --------------------------------
     }
 
     /**
