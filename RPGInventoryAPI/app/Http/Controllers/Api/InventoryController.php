@@ -10,7 +10,7 @@ use App\Models\Character;
 
 class InventoryController extends Controller
 {
-    // INVENTORY calculado por movimientos
+    // Items calculados en inventario
     public function showInventory(Request $request, Character $character)
     {
         // ------------------------- CHAT GPT -------------------------
@@ -40,10 +40,32 @@ class InventoryController extends Controller
         //-------------------------------------------------------------
     }
 
-    // ITEMS equipados por slot
-    public function showEquipment()
+    // Items calculados en equipamiento (weapon, head, body, nullable)
+    public function showEquipment(Request $request, Character $character)
     {
-        //
+        if (
+            $request->user()->role !== 'admin' &&
+            $character->user_id !== $request->user()->id
+        ) {
+            abort(403);
+        }
+
+        return Inventory::where('character_id', $character->id)
+            ->select(
+                'item_id',
+                DB::raw("
+                    SUM(
+                        CASE 
+                            WHEN type IN ('equip') THEN 1
+                            WHEN type IN ('unequip') THEN -1
+                            ELSE 0
+                        END
+                    ) as total
+                ")
+            )
+            ->groupBy('item_id')
+            ->having('total', '>', 0)
+            ->get();
     }
 
     // Guardar movimiento
