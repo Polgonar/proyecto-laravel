@@ -46,21 +46,61 @@ class InventorySeeder extends Seeder
         Inventory::factory()->characterID(3)->itemID(12)->drop()->create();
         Inventory::factory()->characterID(3)->itemID(15)->drop()->create();
 
-        // PERSONAGES RESTANTES CON INVENTARIO ALEATORIO
-        // LOOTEAR
-        Inventory::factory()->count(10)->characterID(4)->loot()->create();
-        Inventory::factory()->count(10)->characterID(4)->equip()->create();
-        Inventory::factory()->count(10)->characterID(4)->unequip()->create();
-        Inventory::factory()->count(10)->characterID(4)->drop()->create();
+        // PERSONAGE 4
+        Inventory::factory()->characterID(4)->itemID(7)->loot()->create();
+        Inventory::factory()->characterID(4)->itemID(7)->equip()->create();
+        Inventory::factory()->characterID(4)->itemID(3)->loot()->create();
+        Inventory::factory()->characterID(4)->itemID(4)->loot()->create();
+        Inventory::factory()->characterID(4)->itemID(4)->equip()->create();
+        Inventory::factory()->characterID(4)->itemID(7)->unequip()->create();
+        Inventory::factory()->characterID(4)->itemID(3)->drop()->create();
+        Inventory::factory()->characterID(4)->itemID(4)->drop()->create();
+        Inventory::factory()->characterID(4)->itemID(5)->loot()->create();
+        Inventory::factory()->characterID(4)->itemID(7)->drop()->create();
 
-        Inventory::factory()->count(10)->characterID(5)->loot()->create();
-        Inventory::factory()->count(10)->characterID(5)->equip()->create();
-        Inventory::factory()->count(10)->characterID(5)->unequip()->create();
-        Inventory::factory()->count(10)->characterID(5)->drop()->create();
+        // PERSONAGE 5
+        Inventory::factory()->characterID(5)->itemID(1)->loot()->create();
+        Inventory::factory()->characterID(5)->itemID(4)->loot()->create();
+        Inventory::factory()->characterID(5)->itemID(8)->loot()->create();
+        Inventory::factory()->characterID(5)->itemID(9)->loot()->create();
+        Inventory::factory()->characterID(5)->itemID(12)->loot()->create();
+        Inventory::factory()->characterID(5)->itemID(15)->loot()->create();
+        Inventory::factory()->characterID(5)->itemID(16)->loot()->create();
+        Inventory::factory()->characterID(5)->itemID(4)->equip()->create();
+        Inventory::factory()->characterID(5)->itemID(3)->loot()->create();
+        Inventory::factory()->characterID(5)->itemID(8)->equip()->create();
+        Inventory::factory()->characterID(5)->itemID(12)->equip()->create();
+        Inventory::factory()->characterID(5)->itemID(18)->loot()->create();
+        Inventory::factory()->characterID(5)->itemID(16)->equip()->create();
+        Inventory::factory()->characterID(5)->itemID(12)->unequip()->create();
+        Inventory::factory()->characterID(5)->itemID(4)->unequip()->create();
+        Inventory::factory()->characterID(5)->itemID(3)->drop()->create();
+        Inventory::factory()->characterID(5)->itemID(1)->drop()->create();
+        Inventory::factory()->characterID(5)->itemID(8)->drop()->create();
 
-        Inventory::factory()->count(10)->characterID(6)->loot()->create();
-        Inventory::factory()->count(10)->characterID(6)->equip()->create();
-        Inventory::factory()->count(10)->characterID(6)->unequip()->create();
-        Inventory::factory()->count(10)->characterID(6)->drop()->create();
+        // PERSONAGE 6
+        Inventory::factory()->characterID(6)->itemID(1)->loot()->create();
+        Inventory::factory()->characterID(6)->itemID(2)->loot()->create();
+        Inventory::factory()->characterID(6)->itemID(4)->loot()->create();
+        Inventory::factory()->characterID(6)->itemID(6)->loot()->create();
+        Inventory::factory()->characterID(6)->itemID(7)->loot()->create();
+        Inventory::factory()->characterID(6)->itemID(9)->loot()->create();
+        Inventory::factory()->characterID(6)->itemID(10)->loot()->create();
+        Inventory::factory()->characterID(6)->itemID(12)->loot()->create();
+        Inventory::factory()->characterID(6)->itemID(13)->loot()->create();
+        Inventory::factory()->characterID(6)->itemID(2)->equip()->create();
+        Inventory::factory()->characterID(6)->itemID(7)->equip()->create();
+        Inventory::factory()->characterID(6)->itemID(10)->equip()->create();
+        Inventory::factory()->characterID(6)->itemID(13)->equip()->create();
+        Inventory::factory()->characterID(6)->itemID(2)->unequip()->create();
+        Inventory::factory()->characterID(6)->itemID(1)->equip()->create();
+        Inventory::factory()->characterID(6)->itemID(7)->unequip()->create();
+        Inventory::factory()->characterID(6)->itemID(10)->unequip()->create();
+        Inventory::factory()->characterID(6)->itemID(13)->unequip()->create();
+        Inventory::factory()->characterID(6)->itemID(1)->unequip()->create();
+        Inventory::factory()->characterID(6)->itemID(6)->equip()->create();
+        Inventory::factory()->characterID(6)->itemID(6)->unequip()->create();
+        Inventory::factory()->characterID(6)->itemID(4)->equip()->create();
+        Inventory::factory()->characterID(6)->itemID(4)->unequip()->create();
     }
 }
