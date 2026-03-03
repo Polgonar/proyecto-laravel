@@ -113,6 +113,19 @@ return [
             // 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),
         ],
 
+        'mongodb' => [
+            'driver' => 'mongodb',
+            'host' => env('MONGODB_HOST', 'mongodb'),
+            'port' => env('MONGODB_PORT', 27017),
+            'database' => env('MONGODB_DATABASE', 'rpg_inventory'),
+            'username' => env('MONGODB_USERNAME', 'admin'),
+            'password' => env('MONGODB_PASSWORD', 'password'),
+            'options' => [
+                'database' => 'admin',
+                'authSource' => 'admin',
+            ],
+        ],
+
     ],
 
     /*
