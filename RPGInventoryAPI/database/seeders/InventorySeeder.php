@@ -102,5 +102,9 @@ class InventorySeeder extends Seeder
         Inventory::factory()->characterID(6)->itemID(6)->unequip()->create();
         Inventory::factory()->characterID(6)->itemID(4)->equip()->create();
         Inventory::factory()->characterID(6)->itemID(4)->unequip()->create();
+        Inventory::factory()->characterID(6)->itemID(1)->drop()->create();
+        Inventory::factory()->characterID(6)->itemID(13)->drop()->create();
+        Inventory::factory()->characterID(6)->itemID(6)->equip()->create();
+        Inventory::factory()->characterID(6)->itemID(9)->equip()->create();
     }
 }
