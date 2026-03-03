@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Item;
+use App\Models\Logs;
 
 class ItemController extends Controller
 {
@@ -28,6 +29,16 @@ class ItemController extends Controller
             'power' => $request->power,
         ]);
 
+        Log::create([
+            'action' => 'create_item',
+            'user_id' => auth()->id,
+            'item_id' => $item->id,
+            'metadata' => [
+                'name' => $item->name,
+                'power' => $item->power
+            ]
+        ]);
+
         return response()->json($item, 201);
     }
 
@@ -44,11 +55,23 @@ class ItemController extends Controller
      */
     public function update(Request $request, Item $item)  // !! SOLO ADMINS !!
     {
+        $oldData = $item->toArray();
+
         $item = Item::create([
             'name' => $request->name,
             'type' => $request->type,
             'slot' => $request->slot,
             'power' => $request->power,
+        ]);
+
+        Log::create([
+            'action' => 'update_item',
+            'user_id' => auth()->id,
+            'item_id' => $item->id,
+            'metadata' => [
+                'before' => $oldData['name'],
+                'after' => $item->toArray()
+            ]
         ]);
 
         return response()->json($item, 201);
@@ -59,7 +82,19 @@ class ItemController extends Controller
      */
     public function destroy(Item $item)  // !! SOLO ADMINS !!
     {
+        $itemId = $item->id;
+        $itemName = $item->name;
+
         $item->delete();
+
+        Log::create([
+            'action' => 'item_deleted',
+            'user_id' => auth()->id(),
+            'item_id' => $itemId,
+            'metadata' => [
+                'deleted_item_name' => $itemName
+            ]
+        ]);
 
         return response()->json([
             'message' => 'Item deleted'
