@@ -75,7 +75,21 @@ class InventoryController extends Controller
             'character_id' => auth()->id(),
             'item_id' => auth()->id(),
             'type' => $request->type,
+            'executed_at' => now(),
         ]);
+
+        Log::create([
+            'action' => 'inventory_movement',
+            'user_id' => auth()->id(),
+            'character_id' => $request->character_id,
+            'item_id' => $request->item_id,
+            'metadata' => [
+                'type' => $request->type,
+                'source' => 'api_request',
+                'inventory_movement_id' => $inventory->id
+            ]
+        ]);
+
 
         return response()->json($inventory, 201);
     }

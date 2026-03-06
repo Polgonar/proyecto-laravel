@@ -14,4 +14,9 @@ class Inventory extends Model
         'item_id',
         'type'
     ];
+
+    public function item()
+    {
+        return $this->belongsTo(Item::class);
+    }
 }

@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\Inventory;
+use App\Models\Log;
 
 class InventorySeeder extends Seeder
 {
@@ -106,5 +107,19 @@ class InventorySeeder extends Seeder
         Inventory::factory()->characterID(6)->itemID(13)->drop()->create();
         Inventory::factory()->characterID(6)->itemID(6)->equip()->create();
         Inventory::factory()->characterID(6)->itemID(9)->equip()->create();
+
+        foreach (Inventory::all() as $inventory) {
+            Log::create([
+                'action' => 'seed_inventory',
+                'user_id' => null,
+                'item_id' => $inventory->id,
+                'character_id' => $inventory->character_id,
+                'metadata' => [
+                    'movement_id' => $inventory->id,
+                    'type' => $inventory->item?->type,
+                    'item_name' => $inventory->item?->name,
+                ]
+            ]);
+        }
     }
 }
