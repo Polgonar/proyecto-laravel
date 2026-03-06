@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Api;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Item;
-use App\Models\Logs;
+use App\Models\Log;
 
 class ItemController extends Controller
 {
@@ -31,7 +31,7 @@ class ItemController extends Controller
 
         Log::create([
             'action' => 'create_item',
-            'user_id' => auth()->id,
+            'user_id' => auth()->id(),
             'item_id' => $item->id,
             'metadata' => [
                 'name' => $item->name,
@@ -66,7 +66,7 @@ class ItemController extends Controller
 
         Log::create([
             'action' => 'update_item',
-            'user_id' => auth()->id,
+            'user_id' => auth()->id(),
             'item_id' => $item->id,
             'metadata' => [
                 'before' => $oldData['name'],

@@ -82,7 +82,7 @@ class CharacterController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Character $character)
+    public function destroy(Request $request, Character $character)
     {
         $characterData = [
             'name' => $character->name,

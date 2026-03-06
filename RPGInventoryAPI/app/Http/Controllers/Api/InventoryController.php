@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use App\Models\Inventory;
 use App\Models\Character;
+use App\Models\Log;
 
 class InventoryController extends Controller
 {
@@ -72,8 +73,8 @@ class InventoryController extends Controller
     public function store(Request $request)
     {
         $inventory = Inventory::create([
-            'character_id' => auth()->id(),
-            'item_id' => auth()->id(),
+            'character_id' => $request->character_id,
+            'item_id' => $request->item_id,
             'type' => $request->type,
             'executed_at' => now(),
         ]);
