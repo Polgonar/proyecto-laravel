@@ -20,7 +20,7 @@ class ItemController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)  // !! SOLO ADMINS !!
+    public function store(Request $request)
     {
         $item = Item::create([
             'name' => $request->name,
@@ -53,7 +53,7 @@ class ItemController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Item $item)  // !! SOLO ADMINS !!
+    public function update(Request $request, Item $item)
     {
         $oldData = $item->toArray();
 
@@ -80,7 +80,7 @@ class ItemController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Item $item)  // !! SOLO ADMINS !!
+    public function destroy(Item $item)
     {
         $itemId = $item->id;
         $itemName = $item->name;

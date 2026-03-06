@@ -43,7 +43,5 @@ class UserSeeder extends Seeder
             'password' => Hash::make('12345'),
             'role' => 'player',
         ]);
-
-        //User::factory()->count(6)->create();
     }
 }
