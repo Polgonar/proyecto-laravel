@@ -16,6 +16,7 @@ Route::get('/welcome', function () {
 });
 
 Route::post('/login', [AuthController::class, 'login']); // Logearse para obtener token de acceso
+Route::post('/register', [AuthController::class, 'register']); // Registrarse para obtener token de acceso
 
 // Endpoints restrinjidos solo a usuarios
 Route::middleware('auth:sanctum')->group(function () {

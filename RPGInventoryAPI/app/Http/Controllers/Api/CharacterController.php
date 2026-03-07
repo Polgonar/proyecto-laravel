@@ -76,7 +76,6 @@ class CharacterController extends Controller
         $data = $request->only([
             'name',
             'level',
-            'user_id',
         ]);
 
         $character->update($data);
