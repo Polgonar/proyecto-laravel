@@ -7,7 +7,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Character;
 use App\Models\Log;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
-use App\Http\Requests\CharacterRequest;
+use App\Http\Requests\StoreCharacterRequest;
+use App\Http\Requests\UpdateCharacterRequest;
 
 class CharacterController extends Controller
 {
@@ -32,7 +33,8 @@ class CharacterController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(CharacterRequest $request)
+
+    public function store(StoreCharacterRequest $request)
     {
         // Guardar datos para hacer el log antes de borrarlos
         $character = Character::create([
@@ -70,7 +72,7 @@ class CharacterController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Character $character)
+    public function update(UpdateCharacterRequest $request, Character $character)
     {
         $this->authorize('update', $character);
 
