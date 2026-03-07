@@ -13,10 +13,12 @@ class AppServiceProvider extends ServiceProvider
         //
     }
 
+    // -------------------------- CHAT GPT -------------------------
     public function boot(): void
     {
         Gate::define('admin-only', function (User $user) {
             return $user->role === 'admin';
         });
     }
+    // -------------------------------------------------------------
 }

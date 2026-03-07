@@ -6,9 +6,12 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Character;
 use App\Models\Log;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class CharacterController extends Controller
 {
+    use AuthorizesRequests;
+
     /**
      * Display a listing of the resource.
      */
@@ -21,7 +24,7 @@ class CharacterController extends Controller
             return Character::all();
         }
 
-        return $user->characters;
+        return Character::where('user_id', $user->id)->get();
         // --------------------------------
     }
 
@@ -58,7 +61,9 @@ class CharacterController extends Controller
      */
     public function show(Character $character)
     {
-        return $character;
+        $this->authorize('view', $character);
+
+        return response()->json($character);
     }
 
     /**
@@ -84,6 +89,8 @@ class CharacterController extends Controller
      */
     public function destroy(Request $request, Character $character)
     {
+        $this->authorize('delete', $character);
+
         $characterData = [
             'name' => $character->name,
             'level' => $character->level,
