@@ -93,7 +93,7 @@ class CharacterController extends Controller
         Log::create([
             'action' => 'delete_character',
             'user_id' => auth()->id(),
-            'character_id' => $request->character_id,
+            'character_id' => $character->id,
             'item_id' => $request->item_id,
             'metadata' => [
                 'last_known_state' => $characterData,

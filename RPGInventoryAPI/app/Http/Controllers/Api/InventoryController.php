@@ -82,7 +82,7 @@ class InventoryController extends Controller
         Log::create([
             'action' => 'create_inventory_movement',
             'user_id' => auth()->id(),
-            'character_id' => $request->character_id,
+            'character_id' => $character->id,
             'item_id' => $request->item_id,
             'metadata' => [
                 'type' => $request->type,
