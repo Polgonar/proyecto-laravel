@@ -43,7 +43,7 @@ class CharacterController extends Controller
         Log::create([
             'action' => 'create_character',
             'user_id' => auth()->id(),
-            'character_id' => $request->character_id,
+            'character_id' => $character->id,
             'item_id' => null,
             'metadata' => [
                 'name' => $character->name,
@@ -71,6 +71,8 @@ class CharacterController extends Controller
      */
     public function update(Request $request, Character $character)
     {
+        $this->authorize('update', $character);
+
         $data = $request->only([
             'name',
             'level',

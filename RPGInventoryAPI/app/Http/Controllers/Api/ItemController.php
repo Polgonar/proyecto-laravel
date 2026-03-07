@@ -57,7 +57,7 @@ class ItemController extends Controller
     {
         $oldData = $item->toArray();
 
-        $item = Item::create([
+        $item->update([
             'name' => $request->name,
             'type' => $request->type,
             'slot' => $request->slot,
