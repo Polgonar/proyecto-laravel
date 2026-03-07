@@ -4,14 +4,14 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class RegisterRequest extends FormRequest
+class ItemRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,10 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name' => ['required', 'string', 'max:100'],
+            'type' => ['required', 'string', 'in:weapon,armor,consumable,accessory'],
+            'slot' => ['required', 'string', 'in:head,chest,hands,legs,feet,main_hand,off_hand,neck,finger'],
+            'power' => ['required', 'integer', 'min:0', 'max:1000'],
         ];
     }
 }

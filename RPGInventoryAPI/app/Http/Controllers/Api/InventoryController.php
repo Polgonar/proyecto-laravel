@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Inventory;
 use App\Models\Character;
 use App\Models\Log;
+use App\Http\Requests\InventoryMovementRequest;
 
 class InventoryController extends Controller
 {
@@ -70,7 +71,7 @@ class InventoryController extends Controller
     }
 
     // Guardar movimiento
-    public function store(Request $request)
+    public function store(InventoryMovementRequest $request)
     {
         $inventory = Inventory::create([
             'character_id' => $request->character_id,
