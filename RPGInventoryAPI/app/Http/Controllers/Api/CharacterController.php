@@ -118,4 +118,12 @@ class CharacterController extends Controller
             'message' => 'Character deleted'
         ]);
     }
+
+    public function restore($id)
+    {
+        $character = Character::onlyTrashed()->findOrFail($id);
+        $this->authorize('update', $character);
+        $character->restore();
+        return response()->json(['message' => 'Character restored']);
+    }
 }

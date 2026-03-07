@@ -54,4 +54,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Guardar movimiento
     Route::post('/inventory-movements', [InventoryController::class, 'store']);
     // ---------------------------------------------
+
+    // BONUS
+    Route::post('characters/{id}/restore', [CharacterController::class, 'restore'])->middleware('auth:sanctum');
 });
