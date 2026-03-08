@@ -76,16 +76,9 @@ class CharacterController extends Controller
     {
         $this->authorize('update', $character);
 
-        $data = $request->only([
-            'name',
-            'level',
-        ]);
+        $character->update($request->validated());
 
-        $character->update($data);
-
-        return response()->json([
-            'message' => 'Character updated'
-        ]);
+        return response()->json($character);
     }
 
     /**
@@ -114,9 +107,7 @@ class CharacterController extends Controller
 
         $character->delete();
 
-        return response()->json([
-            'message' => 'Character deleted'
-        ]);
+        return response()->json($character, 201);
     }
 
     public function restore($id)

@@ -30,7 +30,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/characters', [CharacterController::class, 'index']);                  // Ver CHARACTERS de USER
     Route::get('/characters/{character}', [CharacterController::class, 'show']);       // Ver CHARACTER por su id
     Route::post('/characters', [CharacterController::class, 'store']);                 // Crear CHARACTER
-    Route::put('/characters/{character}', [CharacterController::class, 'update']);     // Actualizar CHARACTER por id
+    Route::patch('/characters/{character}', [CharacterController::class, 'update']);   // Actualizar CHARACTER por id
     Route::delete('/characters/{character}', [CharacterController::class, 'destroy']); // Eliminar CHARACTER por id
     // ---------------------------------------------
 
@@ -41,7 +41,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Endpoints restrinjido solo a administradores
     Route::middleware('can:admin-only')->group(function () {
         Route::post('/items', [ItemController::class, 'store']);            // Crear ITEM
-        Route::put('/items/{item}', [ItemController::class, 'update']);     // Actualizar ITEM por id
+        Route::patch('/items/{item}', [ItemController::class, 'update']);   // Actualizar ITEM por id
         Route::delete('/items/{item}', [ItemController::class, 'destroy']); // Eliminar ITEM por id
     });
     // ---------------------------------------------

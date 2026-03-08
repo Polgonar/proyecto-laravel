@@ -24,8 +24,7 @@ class InventoryMovementRequest extends FormRequest
         return [
             'character_id' => ['required', 'exists:characters,id'],
             'item_id' => ['required', 'exists:items,id'],
-            'type' => ['required', 'string', 'in:equip,unequip,buy,sell,loot,discard'],
-            'quantity' => ['sometimes', 'integer', 'min:1'],
+            'type' => ['required', 'string', 'in:EQUIP,UNEQUIP,LOOT,DROP'],
         ];
     }
 }

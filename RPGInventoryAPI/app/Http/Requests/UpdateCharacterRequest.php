@@ -22,19 +22,8 @@ class UpdateCharacterRequest extends FormRequest
     public function rules(): array
     {
         return [
-<<<<<<< Updated upstream
-            'name' => [
-                'sometimes',
-                'required',
-                'string',
-                'min:3',
-                'max:50',
-                'unique:characters,name,' . $this->route('character'),
-            ],
-=======
-            'name' => ['sometimes', 'required', 'string', 'min:3', 'max:50', 'unique:characters,name,' . $this->route('character')],
->>>>>>> Stashed changes
-            'level' => ['sometimes', 'required', 'integer', 'min:1', 'max:100'],
+            'name' => ['required', 'string', 'min:3', 'max:50'],
+            'level' => ['required', 'integer', 'min:1', 'max:100'],
         ];
     }
 }

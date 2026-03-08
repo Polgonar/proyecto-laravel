@@ -83,7 +83,7 @@ class InventoryController extends Controller
         Log::create([
             'action' => 'create_inventory_movement',
             'user_id' => auth()->id(),
-            'character_id' => $character->id,
+            'character_id' => $request->character_id,
             'item_id' => $request->item_id,
             'metadata' => [
                 'type' => $request->type,
@@ -91,7 +91,6 @@ class InventoryController extends Controller
                 'inventory_movement_id' => $inventory->id
             ]
         ]);
-
 
         return response()->json($inventory, 201);
     }

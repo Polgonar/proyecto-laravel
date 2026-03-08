@@ -23,8 +23,8 @@ class StoreItemRequest extends FormRequest
     {
         return [
             'name'  => ['required', 'string', 'max:100'],
-            'type'  => ['required', 'string', 'in:weapon,armor,consumable,accessory'],
-            'slot'  => ['nullable', 'string', 'in:head,chest,hands,legs,feet,main_hand,off_hand,neck,finger'],
+            'type'  => ['required', 'string', 'in:weapons,armor,consumable'],
+            'slot'  => ['nullable', 'string', 'in:weapon,head,body,nullable'],
             'power' => ['required', 'integer', 'min:0', 'max:1000'],
         ];
     }
