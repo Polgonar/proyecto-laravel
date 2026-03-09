@@ -20,12 +20,6 @@ Route::post('/register', [AuthController::class, 'register']); // Registrarse pa
 
 // Endpoints restrinjidos solo a usuarios
 Route::middleware('auth:sanctum')->group(function () {
-    // ------------------- USERS -------------------
-    Route::get('/users', [UserController::class, 'index']);       // Ver USERS
-    Route::get('/users/{user}', [UserController::class, 'show']); // Ver USERS por su id
-    Route::post('/users', [UserController::class, 'store']);      // Crear USER
-    // ---------------------------------------------
-
     // ----------------- CHARACTERS ----------------
     Route::get('/characters', [CharacterController::class, 'index']);                  // Ver CHARACTERS de USER
     Route::get('/characters/{character}', [CharacterController::class, 'show']);       // Ver CHARACTER por su id
