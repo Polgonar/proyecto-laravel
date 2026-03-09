@@ -5,7 +5,7 @@ Este proyecto es una API REST desarrollada en Laravel diseñada para gestionar e
 ## Vídeo de Demostración
 Puedes ver el funcionamiento completo de la API, el proceso de seeding y la persistencia de datos en el siguiente enlace:
 
-(enlace vídeo demostración)
+[(enlace vídeo demostración)](https://www.youtube.com/watch?v=QlBVHy-LsrA)
 
 ## Contenido del vídeo:
 
