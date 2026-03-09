@@ -76,6 +76,23 @@ class CharacterController extends Controller
     {
         $this->authorize('update', $character);
 
+        $characterData = [
+            'name' => $character->name,
+            'level' => $character->level,
+            'deleted_at' => now()->toDateTimeString(),
+        ];
+
+        Log::create([
+            'action' => 'update_character',
+            'user_id' => auth()->id(),
+            'character_id' => $character->id,
+            'item_id' => $request->item_id,
+            'metadata' => [
+                'last_known_state' => $characterData,
+                'reason' => 'user_request'
+            ]
+        ]);
+
         $character->update($request->validated());
 
         return response()->json($character);
