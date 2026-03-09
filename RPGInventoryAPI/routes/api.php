@@ -41,14 +41,16 @@ Route::middleware('auth:sanctum')->group(function () {
     // ---------------------------------------------
 
     // ------------ INVENTORI MOVEMENTS ------------
-    // INVENTORY calculado por movimientos
+    // Inventario calculado por movimientos
     Route::get('/characters/{character}/inventory', [InventoryController::class, 'showInventory']);
-    // ITEMS equipados por slot
+    // Equipamiento calculado por movimientos
     Route::get('/characters/{character}/equipment', [InventoryController::class, 'showEquipment']);
     // Guardar movimiento
     Route::post('/inventory-movements', [InventoryController::class, 'store']);
     // ---------------------------------------------
 
-    // BONUS
+    // ------------------- BONUS -------------------
+    // Restaurar personage eliminado
     Route::post('characters/{id}/restore', [CharacterController::class, 'restore'])->middleware('auth:sanctum');
+    // ---------------------------------------------
 });
