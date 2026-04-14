@@ -20,7 +20,7 @@ class InventoryFactory extends Factory
     {
         return [
             'character_id' => Character::inRandomOrder()->first()->id,
-            'item_id' => Character::inRandomOrder()->first()->id,
+            'item_id' => Item::inRandomOrder()->first()->id,
             'type' => $this->faker->randomElement(['LOOT', 'EQUIP', 'UNEQUIP', 'DROP']),
         ];
     }
