@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Api\ItemController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -12,7 +13,5 @@ Route::post('/login', [AuthController::class, 'loginWeb']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/', function () {
-        return view('welcome');
-    });
+    Route::get('/items', [ItemController::class, 'indexView'])->name('items.index');
 });

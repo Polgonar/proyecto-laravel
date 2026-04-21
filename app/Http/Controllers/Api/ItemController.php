@@ -19,6 +19,13 @@ class ItemController extends Controller
         return Item::all();
     }
 
+    public function indexView()
+    {
+        $items = Item::all();
+
+        return view('items.index', compact('items'));
+    }
+
     /**
      * Store a newly created resource in storage.
      */
