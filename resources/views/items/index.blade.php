@@ -4,6 +4,11 @@
 
 <h2>Lista de Items</h2>
 
+<form action="{{ route('items.create') }}" method="POST">
+    @csrf
+    <button type="submit">Crear item</button>
+</form>
+
 <table border="1" cellpadding="5">
     <thead>
         <tr>
@@ -32,5 +37,4 @@
         @endforelse
     </tbody>
 </table>
-
 @endsection

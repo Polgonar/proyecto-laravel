@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rules;
 
 class AuthController extends Controller
@@ -87,5 +88,12 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect('/login')->with('success', 'Logout correcto');
+    }
+
+    public function boot(): void
+    {
+        Gate::define('admin-only', function ($user) {
+            return $user->role === 'admin';
+        });
     }
 }

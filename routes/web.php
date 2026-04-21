@@ -14,4 +14,9 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->group(function () {
     Route::get('/items', [ItemController::class, 'indexView'])->name('items.index');
+
+    Route::middleware(['auth', 'can:admin-only'])->group(function () {
+        Route::post('/itemCreate', [ItemController::class, 'createView'])->name('items.create'); // VISTA CREACION ITEMS
+        Route::post('/items', [ItemController::class, 'storeWeb'])->name('items.store');         // CREACION ITEM
+    });
 });

@@ -26,6 +26,11 @@ class ItemController extends Controller
         return view('items.index', compact('items'));
     }
 
+    public function createView()
+    {
+        return view('items.create');
+    }
+
     /**
      * Store a newly created resource in storage.
      */
@@ -49,6 +54,28 @@ class ItemController extends Controller
         ]);
 
         return response()->json($item, 201);
+    }
+
+    /**
+     * Crear item web
+     */
+    public function storeWeb(StoreItemRequest $request)
+    {
+        $item = Item::create($request->validated());
+
+        Log::create([
+            'action' => 'create_item',
+            'user_id' => auth()->id(),
+            'item_id' => $item->id,
+            'metadata' => [
+                'name' => $item->name,
+                'power' => $item->power
+            ]
+        ]);
+
+        return redirect()
+            ->route('items.index')
+            ->with('success', 'Item creado correctamente');
     }
 
     /**
