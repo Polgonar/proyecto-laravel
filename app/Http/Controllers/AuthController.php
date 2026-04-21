@@ -60,4 +60,32 @@ class AuthController extends Controller
             ]
         ]);
     }
+
+    public function showLogin()
+    {
+        return view('auth.login');
+    }
+
+    public function loginWeb(Request $request)
+    {
+        $credentials = $request->only('email', 'password');
+
+        if (auth()->attempt($credentials)) {
+            $request->session()->regenerate();
+
+            return redirect()->intended('/')->with('success', 'Login correcto');
+        }
+
+        return back()->with('error', 'Credenciales incorrectas');
+    }
+
+    public function logout(Request $request)
+    {
+        auth()->logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/login')->with('success', 'Logout correcto');
+    }
 }
