@@ -19,18 +19,6 @@ class ItemController extends Controller
         return Item::all();
     }
 
-    public function indexView()
-    {
-        $items = Item::all();
-
-        return view('items.index', compact('items'));
-    }
-
-    public function createView()
-    {
-        return view('items.create');
-    }
-
     /**
      * Store a newly created resource in storage.
      */
@@ -54,28 +42,6 @@ class ItemController extends Controller
         ]);
 
         return response()->json($item, 201);
-    }
-
-    /**
-     * Crear item web
-     */
-    public function storeWeb(StoreItemRequest $request)
-    {
-        $item = Item::create($request->validated());
-
-        Log::create([
-            'action' => 'create_item',
-            'user_id' => auth()->id(),
-            'item_id' => $item->id,
-            'metadata' => [
-                'name' => $item->name,
-                'power' => $item->power
-            ]
-        ]);
-
-        return redirect()
-            ->route('items.index')
-            ->with('success', 'Item creado correctamente');
     }
 
     /**
@@ -135,5 +101,91 @@ class ItemController extends Controller
         return response()->json([
             'message' => 'Item deleted'
         ]);
+    }
+
+    public function indexView()
+    {
+        $items = Item::all();
+
+        return view('items.index', compact('items'));
+    }
+
+    public function createView()
+    {
+        return view('items.create');
+    }
+
+    public function editView(Item $item)
+    {
+        return view('items.edit', compact('item'));
+    }
+
+    /**
+     * Crear item web
+     */
+    public function storeWeb(StoreItemRequest $request)
+    {
+        $item = Item::create($request->validated());
+
+        Log::create([
+            'action' => 'create_item',
+            'user_id' => auth()->id(),
+            'item_id' => $item->id,
+            'metadata' => [
+                'name' => $item->name,
+                'power' => $item->power
+            ]
+        ]);
+
+        return redirect()
+            ->route('items.index')
+            ->with('success', 'Item creado correctamente');
+    }
+
+    public function updateWeb(UpdateItemRequest $request, Item $item)
+    {
+        $oldData = $item->toArray();
+
+        $item->update([
+            'name' => $request->name,
+            'type' => $request->type,
+            'slot' => $request->slot,
+            'power' => $request->power,
+        ]);
+
+        Log::create([
+            'action' => 'update_item',
+            'user_id' => auth()->id(),
+            'item_id' => $item->id,
+            'metadata' => [
+                'before' => $oldData['name'],
+                'after' => $item->toArray()
+            ]
+        ]);
+
+        return redirect()
+            ->route('items.index')
+            ->with('success', 'Item editado correctamente');
+    }
+
+    public function destroyWeb(Item $item)
+    {
+        $itemId = $item->id;
+        $itemName = $item->name;
+
+        $item->delete();
+
+        Log::create([
+            'action' => 'item_deleted',
+            'user_id' => auth()->id(),
+            'item_id' => $itemId,
+            'metadata' => [
+                'deleted_item_name' => $itemName
+            ]
+        ]);
+
+        return redirect()
+            ->route('items.index')
+            ->with('success', 'Item eliminado correctamente');
     }
 }

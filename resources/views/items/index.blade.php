@@ -4,10 +4,7 @@
 
 <h2>Lista de Items</h2>
 
-<form action="{{ route('items.create') }}" method="POST">
-    @csrf
-    <button type="submit">Crear item</button>
-</form>
+<a href="{{ route('items.create') }}">Crear item</a>
 
 <table border="1" cellpadding="5">
     <thead>
@@ -27,8 +24,16 @@
                 <td>{{ $item->type }}</td>
                 <td>{{ $item->slot ?? '-' }}</td>
                 <td>{{ $item->power }}</td>
-                <td><button>Editar</button></td>
-                <td><button>Eliminar</button></td>
+                <td>
+                    <a href="{{ route('items.edit', $item) }}">Editar</a>
+                </td>
+                <td>
+                    <form action="{{ route('items.destroy', $item) }}" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit">Eliminar</button>
+                    </form>
+                </td>
             </tr>
         @empty
             <tr>
