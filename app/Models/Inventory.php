@@ -19,4 +19,9 @@ class Inventory extends Model
     {
         return $this->belongsTo(Item::class);
     }
+
+    public function character()
+    {
+        return $this->belongsTo(Character::class);
+    }
 }

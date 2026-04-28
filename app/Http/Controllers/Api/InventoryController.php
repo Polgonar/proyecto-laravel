@@ -9,19 +9,16 @@ use App\Models\Inventory;
 use App\Models\Character;
 use App\Models\Log;
 use App\Http\Requests\InventoryMovementRequest;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class InventoryController extends Controller
 {
+    use AuthorizesRequests;
+
     // Items calculados en inventario
     public function showInventory(Request $request, Character $character)
     {
-        // ------------------------- CHAT GPT -------------------------
-        if (
-            $request->user()->role !== 'admin' &&
-            $character->user_id !== $request->user()->id
-        ) {
-            abort(403);
-        }
+        $this->authorize('view', $character);
 
         return Inventory::where('character_id', $character->id)
             ->select(
@@ -39,18 +36,12 @@ class InventoryController extends Controller
             ->groupBy('item_id')
             ->having('total', '>', 0)
             ->get();
-        //-------------------------------------------------------------
     }
 
     // Items calculados en equipamiento (weapon, head, body, nullable)
     public function showEquipment(Request $request, Character $character)
     {
-        if (
-            $request->user()->role !== 'admin' &&
-            $character->user_id !== $request->user()->id
-        ) {
-            abort(403);
-        }
+        $this->authorize('view', $character);
 
         return Inventory::where('character_id', $character->id)
             ->select(
@@ -73,6 +64,8 @@ class InventoryController extends Controller
     // Guardar movimiento
     public function store(InventoryMovementRequest $request)
     {
+        $character = Character::findOrFail($request->character_id);
+        $this->authorize('update', $character);
         $inventory = Inventory::create([
             'character_id' => $request->character_id,
             'item_id' => $request->item_id,

@@ -16,15 +16,12 @@ class CharacterPolicy
         return false;
     }
 
-    // -------------------------- CHAT GPT -------------------------
-    //Para no irlo poniendo en cada método, si el usuario es admin, le damos acceso a todo
     public function before(User $user, $ability)
     {
         if ($user->isAdmin()) {
             return true;
         }
     }
-    //-------------------------------------------------------------
 
     /**
      * Determine whether the user can view the model.
@@ -39,7 +36,7 @@ class CharacterPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -72,15 +69,5 @@ class CharacterPolicy
     public function forceDelete(User $user, Character $character): bool
     {
         return false;
-    }
-
-
-    public function store(InventoryMovementRequest $request)
-    {
-        $character = Character::findOrFail($request->character_id);
-
-        $this->authorize('update', $character);
-
-        return Inventory::create($request->validated());
     }
 }
