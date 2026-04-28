@@ -13,12 +13,12 @@ class AppServiceProvider extends ServiceProvider
         //
     }
 
-    // -------------------------- CHAT GPT -------------------------
     public function boot(): void
     {
+        Item::observe(ItemObserver::class); //DECLARADO ITEM OBSERVER
+
         Gate::define('admin-only', function (User $user) {
             return $user->role === 'admin';
         });
     }
-    // -------------------------------------------------------------
 }
