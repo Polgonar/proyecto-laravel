@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('items', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->enum('type', ['weapons', 'armor', 'consumable']);
-            $table->enum('slot', ['head', 'body', 'weapon', 'nullable']);
-            $table->integer('power');
+            $table->string('name')->nullable();
+            $table->enum('type', ['weapons', 'armor', 'consumable'])->nullable();
+            $table->enum('slot', ['head', 'body', 'weapon'])->nullable();
+            $table->integer('power')->nullable();
             $table->timestamps();
         });
     }

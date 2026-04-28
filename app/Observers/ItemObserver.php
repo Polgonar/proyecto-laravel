@@ -7,19 +7,39 @@ use App\Models\Item;
 class ItemObserver
 {
     /**
-     * Handle the Item "created" event.
+     * Handle the Item "creating" event.
      */
-    public function created(Item $item): void
+    public function saving(Item $item): void
     {
-        //
+        if ($item->name == null) {
+            $item->name = 'Item';
+        }
+
+        if ($item->type == null) {
+            $item->type = 'weapons';
+        }
+
+        if ($item->power == null) {
+            $item->power = 1;
+        }
     }
 
     /**
-     * Handle the Item "updated" event.
+     * Handle the Item "updating" event.
      */
-    public function updated(Item $item): void
+    public function updating(Item $item): void
     {
-        //
+        if ($item->name == null) {
+            $item->name = 'Item';
+        }
+
+        if ($item->type == null) {
+            $item->type = 'weapons';
+        }
+
+        if ($item->power == null) {
+            $item->power = 1;
+        }
     }
 
     /**

@@ -22,10 +22,10 @@ class UpdateItemRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'  => ['sometimes', 'string', 'max:100'],
-            'type'  => ['sometimes', 'string', 'in:weapons,armor,consumable'],
-            'slot'  => ['sometimes', 'string', 'in:weapon,head,body,nullable'],
-            'power' => ['sometimes', 'integer', 'min:0', 'max:1000'],
+            'name'  => ['nullable', 'string', 'max:100'],
+            'type'  => ['nullable', 'string', 'in:weapons,armor,consumable'],
+            'slot'  => ['nullable', 'string', 'in:weapon,head,body'],
+            'power' => ['nullable', 'integer', 'min:0', 'max:1000'],
         ];
     }
 }

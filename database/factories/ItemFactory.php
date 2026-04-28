@@ -19,7 +19,7 @@ class ItemFactory extends Factory
         return [
             'name' => $this->faker->word(),
             'type' => $this->faker->randomElement(['weapons', 'armor', 'consumable']),
-            'slot' => $this->faker->randomElement(['head', 'body', 'weapon', 'nullable']),
+            'slot' => $this->faker->randomElement(['head', 'body', 'weapon']),
             'power' => $this->faker->numberBetween(1, 100),
         ];
     }
@@ -89,7 +89,7 @@ class ItemFactory extends Factory
     {
         return $this->state(function () {
             return [
-                'slot' => 'nullable',
+                'slot' => null,
             ];
         });
     }

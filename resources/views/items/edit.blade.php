@@ -10,13 +10,13 @@
 
     <div>
         <label>Name:</label>
-        <input type="text" name="name" value="{{ $item->name }}" required>
+        <input type="text" name="name" value="{{ $item->name }}">
     </div>
 
     <div>
         <label>Type:</label>
-        <select name="type" value="{{ $item->type }}" required>
-            <option value="">-- Selecciona --</option>
+        <select name="type" value="{{ $item->type }}">
+            <option value="">--Seleccionar --</option>
             <option value="weapons">Weapons</option>
             <option value="armor">Armor</option>
             <option value="consumable">Consumable</option>
@@ -25,18 +25,17 @@
 
     <div>
         <label>Slot:</label>
-        <select name="slot" value="{{ $item->slot }}" required>
-            <option value="">-- Selecciona --</option>
+        <select name="slot" value="{{ $item->slot }}">
+            <option value="">Nullable</option>
             <option value="head">Head</option>
             <option value="body">Body</option>
             <option value="weapon">Weapon</option>
-            <option value="nullable">Nullable</option>
         </select>
     </div>
 
     <div>
         <label>Power:</label>
-        <input type="number" name="power" min="1" max="100" value="{{ $item->power }}" required>
+        <input type="number" name="power" min="1" max="100" value="{{ $item->power }}">
     </div>
 
     <br>

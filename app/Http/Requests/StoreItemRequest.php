@@ -22,10 +22,10 @@ class StoreItemRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'  => ['required', 'string', 'max:100'],
-            'type'  => ['required', 'string', 'in:weapons,armor,consumable'],
-            'slot'  => ['nullable', 'string', 'in:weapon,head,body,nullable'],
-            'power' => ['required', 'integer', 'min:0', 'max:1000'],
+            'name'  => ['nullable', 'string', 'max:100'],
+            'type'  => ['nullable', 'string', 'in:weapons,armor,consumable'],
+            'slot'  => ['nullable', 'string', 'in:weapon,head,body'],
+            'power' => ['nullable', 'integer', 'min:0', 'max:1000'],
         ];
     }
 }

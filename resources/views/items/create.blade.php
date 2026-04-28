@@ -9,12 +9,13 @@
 
     <div>
         <label>Name:</label>
-        <input type="text" name="name" required>
+        <input type="text" name="name">
     </div>
 
     <div>
         <label>Type:</label>
-        <select name="type" required>
+        <select name="type">
+            <option value="">--Seleccionar --</option>
             <option value="weapons">Weapons</option>
             <option value="armor">Armor</option>
             <option value="consumable">Consumable</option>
@@ -23,22 +24,22 @@
 
     <div>
         <label>Slot:</label>
-        <select name="slot" required>
+        <select name="slot">
+            <option value="">Nullable</option>
             <option value="head">Head</option>
             <option value="body">Body</option>
             <option value="weapon">Weapon</option>
-            <option value="nullable">Nullable</option>
         </select>
     </div>
 
     <div>
         <label>Power:</label>
-        <input type="number" name="power" value="1" min="1" max="100">
+        <input type="number" name="power" min="1" max="100">
     </div>
 
     <br>
 
-    <button type="submit">Guardar</button>
+    <button type="submit">Crear</button>
 
     <a href="{{ route('items.index') }}">
         <button type="button">Cancelar</button>
