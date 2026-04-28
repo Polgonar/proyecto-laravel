@@ -15,7 +15,6 @@
     <div>
         <label>Type:</label>
         <select name="type" required>
-            <option value="">-- Selecciona --</option>
             <option value="weapons">Weapons</option>
             <option value="armor">Armor</option>
             <option value="consumable">Consumable</option>
@@ -24,8 +23,7 @@
 
     <div>
         <label>Slot:</label>
-        <select name="slot">
-            <option value="">-- Selecciona --</option>
+        <select name="slot" required>
             <option value="head">Head</option>
             <option value="body">Body</option>
             <option value="weapon">Weapon</option>
@@ -35,7 +33,7 @@
 
     <div>
         <label>Power:</label>
-        <input type="number" name="power" min="1" max="100" required>
+        <input type="number" name="power" value="1" min="1" max="100">
     </div>
 
     <br>
