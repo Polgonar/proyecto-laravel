@@ -5,7 +5,9 @@ namespace App\Providers;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 use App\Observers\ItemObserver;
+use App\Observers\CharacterObserver;
 use App\Models\User;
+use App\Models\Character;
 use App\Models\Item;
 
 class AppServiceProvider extends ServiceProvider
@@ -17,7 +19,8 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        Item::observe(ItemObserver::class); //DECLARADO ITEM OBSERVER
+        Character::observe(CharacterObserver::class); // DECLARADO CHARACTER OBSERVER
+        Item::observe(ItemObserver::class);           // DECLARADO ITEM OBSERVER
 
         Gate::define('admin-only', function (User $user) {
             return $user->role === 'admin';
