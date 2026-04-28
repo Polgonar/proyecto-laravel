@@ -4,7 +4,9 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Gate;
+use App\Observers\ItemObserver;
 use App\Models\User;
+use App\Models\Item;
 
 class AppServiceProvider extends ServiceProvider
 {
