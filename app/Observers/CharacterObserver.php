@@ -9,17 +9,29 @@ class CharacterObserver
     /**
      * Handle the Character "created" event.
      */
-    public function created(Character $character): void
+    public function creating(Character $character): void
     {
-        //
+        if ($character->name == null) {
+            $character->name = 'Steve';
+        }
+
+        if ($character->name == null) {
+            $character->name = 1;
+        }
     }
 
     /**
      * Handle the Character "updated" event.
      */
-    public function updated(Character $character): void
+    public function updating(Character $character): void
     {
-        //
+        if ($character->name == null) {
+            $character->name = 'Steve';
+        }
+
+        if ($character->name == null) {
+            $character->name = 1;
+        }
     }
 
     /**
