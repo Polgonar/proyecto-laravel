@@ -28,7 +28,11 @@ class ItemPolicy
      */
     public function view(User $user, Item $item): bool
     {
-        return true;
+        if ($user->isAdmin()) {
+            return true;
+        }
+
+        return false;
     }
 
     /**
