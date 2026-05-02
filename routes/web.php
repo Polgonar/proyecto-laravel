@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Api\ItemController;
+use App\Http\Controllers\Api\CharacterController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -13,6 +14,15 @@ Route::post('/login', [AuthController::class, 'loginWeb']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->group(function () {
+    // RUTAS DE CHARACTERS
+    Route::get('/characters', [CharacterController::class, 'indexView'])->name('characters.index');
+    Route::get('/characters/create', [CharacterController::class, 'createView'])->name('characters.create');
+    Route::post('/characters', [CharacterController::class, 'storeWeb'])->name('characters.store');
+    Route::get('/characters/{character}', [CharacterController::class, 'showView'])->name('characters.show');
+    Route::get('/characters/{character}/edit', [CharacterController::class, 'editView'])->name('characters.edit');
+    Route::put('/characters/{character}', [CharacterController::class, 'updateWeb'])->name('characters.update');
+    Route::delete('/characters/{character}', [CharacterController::class, 'destroyWeb'])->name('characters.destroy');
+
     // LISTA ITEMS
     Route::get('/items', [ItemController::class, 'indexView'])->name('items.index');
 
