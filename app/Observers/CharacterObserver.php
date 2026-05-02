@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\Character;
+use App\Models\Log;
 
 class CharacterObserver
 {
@@ -15,9 +16,19 @@ class CharacterObserver
             $character->name = 'Steve';
         }
 
-        if ($character->name == null) {
-            $character->name = 1;
+        if ($character->level == null) {
+            $character->level = 1;
         }
+    }
+
+    public function created(Character $character): void
+    {
+        Log::create([
+            'action' => 'create_character',
+            'user_id' => auth()->id() ?? $character->user_id,
+            'character_id' => $character->id,
+            'metadata' => ['name' => $character->name, 'level' => $character->level]
+        ]);
     }
 
     /**
@@ -29,9 +40,19 @@ class CharacterObserver
             $character->name = 'Steve';
         }
 
-        if ($character->name == null) {
-            $character->name = 1;
+        if ($character->level == null) {
+            $character->level = 1;
         }
+    }
+
+    public function updated(Character $character): void
+    {
+        Log::create([
+            'action' => 'update_character',
+            'user_id' => auth()->id() ?? $character->user_id,
+            'character_id' => $character->id,
+            'metadata' => ['new_name' => $character->name, 'new_level' => $character->level]
+        ]);
     }
 
     /**
@@ -39,7 +60,12 @@ class CharacterObserver
      */
     public function deleted(Character $character): void
     {
-        //
+        Log::create([
+            'action' => 'delete_character',
+            'user_id' => auth()->id() ?? $character->user_id,
+            'character_id' => $character->id,
+            'metadata' => ['deleted_name' => $character->name]
+        ]);
     }
 
     /**

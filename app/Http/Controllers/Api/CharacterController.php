@@ -41,19 +41,6 @@ class CharacterController extends Controller
             'user_id' => auth()->id(),
         ]);
 
-        Log::create([
-            'action' => 'create_character',
-            'user_id' => auth()->id(),
-            'character_id' => $character->id,
-            'item_id' => null,
-            'metadata' => [
-                'name' => $character->name,
-                'initial_level' => $character->level,
-                'class' => $request->class ?? 'none',
-                'source' => 'api_request'
-            ]
-        ]);
-
         return response()->json($character, 201);
     }
 
@@ -80,17 +67,6 @@ class CharacterController extends Controller
             'deleted_at' => now()->toDateTimeString(),
         ];
 
-        Log::create([
-            'action' => 'update_character',
-            'user_id' => auth()->id(),
-            'character_id' => $character->id,
-            'item_id' => $request->item_id,
-            'metadata' => [
-                'last_known_state' => $characterData,
-                'reason' => 'user_request'
-            ]
-        ]);
-
         $character->update($request->validated());
 
         return response()->json($character);
@@ -108,17 +84,6 @@ class CharacterController extends Controller
             'level' => $character->level,
             'deleted_at' => now()->toDateTimeString(),
         ];
-
-        Log::create([
-            'action' => 'delete_character',
-            'user_id' => auth()->id(),
-            'character_id' => $character->id,
-            'item_id' => $request->item_id,
-            'metadata' => [
-                'last_known_state' => $characterData,
-                'reason' => 'user_request'
-            ]
-        ]);
 
         $character->delete();
 
@@ -156,20 +121,6 @@ class CharacterController extends Controller
             'user_id' => auth()->id(),
         ]);
 
-        // Registro de Log
-        Log::create([
-            'action' => 'create_character',
-            'user_id' => auth()->id(),
-            'character_id' => $character->id,
-            'item_id' => null,
-            'metadata' => [
-                'name' => $character->name,
-                'initial_level' => $character->level,
-                'class' => $request->class ?? 'none',
-                'source' => 'web_request'
-            ]
-        ]);
-
         // Redirigir con mensaje Flash
         return redirect()->route('characters.index')->with('success', 'Personaje creado con éxito.');
     }
@@ -196,17 +147,6 @@ class CharacterController extends Controller
             'deleted_at' => now()->toDateTimeString(),
         ];
 
-        Log::create([
-            'action' => 'update_character',
-            'user_id' => auth()->id(),
-            'character_id' => $character->id,
-            'item_id' => $request->item_id ?? null,
-            'metadata' => [
-                'last_known_state' => $characterData,
-                'reason' => 'user_web_request'
-            ]
-        ]);
-
         $character->update($request->validated());
 
         return redirect()->route('characters.index')->with('success', 'Personaje actualizado correctamente.');
@@ -221,17 +161,6 @@ class CharacterController extends Controller
             'level' => $character->level,
             'deleted_at' => now()->toDateTimeString(),
         ];
-
-        Log::create([
-            'action' => 'delete_character',
-            'user_id' => auth()->id(),
-            'character_id' => $character->id,
-            'item_id' => $request->item_id ?? null,
-            'metadata' => [
-                'last_known_state' => $characterData,
-                'reason' => 'user_web_request'
-            ]
-        ]);
 
         $character->delete();
 

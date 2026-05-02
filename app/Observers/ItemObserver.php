@@ -3,6 +3,8 @@
 namespace App\Observers;
 
 use App\Models\Item;
+use App\Models\Log;
+use Illuminate\Support\Facades\Storage;
 
 class ItemObserver
 {
@@ -24,6 +26,16 @@ class ItemObserver
         }
     }
 
+    public function created(Item $item): void
+    {
+        Log::create([
+            'action' => 'create_item',
+            'user_id' => auth()->id(),
+            'item_id' => $item->id,
+            'metadata' => ['name' => $item->name, 'power' => $item->power]
+        ]);
+    }
+
     /**
      * Handle the Item "updating" event.
      */
@@ -42,12 +54,31 @@ class ItemObserver
         }
     }
 
+    public function updated(Item $item): void
+    {
+        Log::create([
+            'action' => 'update_item',
+            'user_id' => auth()->id(),
+            'item_id' => $item->id,
+            'metadata' => ['new_name' => $item->name]
+        ]);
+    }
+
     /**
      * Handle the Item "deleted" event.
      */
     public function deleted(Item $item): void
     {
-        //
+        if ($item->image) {
+            Storage::disk('public')->delete($item->image);
+        }
+
+        Log::create([
+            'action' => 'delete_item',
+            'user_id' => auth()->id(),
+            'item_id' => $item->id,
+            'metadata' => ['deleted_item_name' => $item->name]
+        ]);
     }
 
     /**

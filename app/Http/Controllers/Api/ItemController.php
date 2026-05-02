@@ -35,16 +35,6 @@ class ItemController extends Controller
             'power' => $request->power,
         ]);
 
-        Log::create([
-            'action' => 'create_item',
-            'user_id' => auth()->id(),
-            'item_id' => $item->id,
-            'metadata' => [
-                'name' => $item->name,
-                'power' => $item->power
-            ]
-        ]);
-
         return response()->json($item, 201);
     }
 
@@ -69,17 +59,6 @@ class ItemController extends Controller
             'slot' => $request->slot,
             'power' => $request->power,
         ]);
-
-        Log::create([
-            'action' => 'update_item',
-            'user_id' => auth()->id(),
-            'item_id' => $item->id,
-            'metadata' => [
-                'before' => $oldData['name'],
-                'after' => $item->toArray()
-            ]
-        ]);
-
         return response()->json($item, 201);
     }
 
@@ -94,15 +73,6 @@ class ItemController extends Controller
         $itemName = $item->name;
 
         $item->delete();
-
-        Log::create([
-            'action' => 'item_deleted',
-            'user_id' => auth()->id(),
-            'item_id' => $itemId,
-            'metadata' => [
-                'deleted_item_name' => $itemName
-            ]
-        ]);
 
         return response()->json([
             'message' => 'Item deleted'
@@ -140,16 +110,6 @@ class ItemController extends Controller
 
         $item = Item::create($data);
 
-        Log::create([
-            'action' => 'create_item',
-            'user_id' => auth()->id(),
-            'item_id' => $item->id,
-            'metadata' => [
-                'name' => $item->name,
-                'power' => $item->power
-            ]
-        ]);
-
         return redirect()
             ->route('items.index')
             ->with('success', 'Item creado correctamente');
@@ -176,16 +136,6 @@ class ItemController extends Controller
             'power' => $request->power,
         ]);
 
-        Log::create([
-            'action' => 'update_item',
-            'user_id' => auth()->id(),
-            'item_id' => $item->id,
-            'metadata' => [
-                'before' => $oldData['name'],
-                'after' => $item->toArray()
-            ]
-        ]);
-
         return redirect()
             ->route('items.index')
             ->with('success', 'Item editado correctamente');
@@ -193,23 +143,10 @@ class ItemController extends Controller
 
     public function destroyWeb(Item $item)
     {
-        if ($item->image) {
-            Storage::disk('public')->delete($item->image);
-        }
-
         $itemId = $item->id;
         $itemName = $item->name;
 
         $item->delete();
-
-        Log::create([
-            'action' => 'item_deleted',
-            'user_id' => auth()->id(),
-            'item_id' => $itemId,
-            'metadata' => [
-                'deleted_item_name' => $itemName
-            ]
-        ]);
 
         return redirect()
             ->route('items.index')
