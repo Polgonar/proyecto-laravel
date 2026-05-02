@@ -12,6 +12,7 @@
     <thead>
         <tr>
             <th>ID</th>
+            <th>Imagen</th>
             <th>Name</th>
             <th>Type</th>
             <th>Slot</th>
@@ -22,6 +23,13 @@
         @forelse($items as $item)
             <tr>
                 <td>{{ $item->id }}</td>
+                <td>
+                    @if($item->image)
+                        <img src="{{ asset('storage/' . $item->image) }}" width="50" alt="img">
+                    @else
+                        N/A
+                    @endif
+                </td>
                 <td>{{ $item->name }}</td>
                 <td>{{ $item->type }}</td>
                 <td>{{ $item->slot }}</td>

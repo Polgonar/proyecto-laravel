@@ -4,7 +4,7 @@
 
 <h2>Editar Item</h2>
 
-<form action="{{ route('items.update', $item) }}" method="POST">
+<form action="{{ route('items.update', $item) }}" method="POST" enctype="multipart/form-data">
     @csrf
     @method('PATCH')
 
@@ -36,6 +36,23 @@
     <div>
         <label>Power:</label>
         <input type="number" name="power" min="1" max="100" value="{{ $item->power }}">
+    </div>
+
+    <br>
+
+    <div>
+        <label>Imagen Actual:</label><br>
+        @if($item->image)
+            <img src="{{ asset('storage/' . $item->image) }}" alt="Imagen de {{ $item->name }}" width="100">
+        @else
+            <span>Sin imagen</span>
+        @endif
+    </div>
+    <br>
+    <div>
+        <label>Subir nueva Imagen:</label>
+        <input type="file" name="image" accept="image/*">
+        @error('image') <span style="color:red;">{{ $message }}</span> @enderror
     </div>
 
     <br>

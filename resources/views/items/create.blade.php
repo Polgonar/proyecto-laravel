@@ -4,7 +4,7 @@
 
 <h2>Crear Item</h2>
 
-<form action="{{ route('items.store') }}" method="POST">
+<form action="{{ route('items.store') }}" method="POST" enctype="multipart/form-data">
     @csrf
 
     <div>
@@ -35,6 +35,14 @@
     <div>
         <label>Power:</label>
         <input type="number" name="power" min="1" max="100">
+    </div>
+
+    <br>
+
+    <div>
+        <label>Imagen:</label>
+        <input type="file" name="image" accept="image/*">
+        @error('image') <span style="color:red;">{{ $message }}</span> @enderror
     </div>
 
     <br>

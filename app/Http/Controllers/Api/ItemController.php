@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Item;
@@ -130,7 +131,14 @@ class ItemController extends Controller
      */
     public function storeWeb(StoreItemRequest $request)
     {
-        $item = Item::create($request->validated());
+
+        $data = $request->validated();
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('items', 'public');
+        }
+
+        $item = Item::create($data);
 
         Log::create([
             'action' => 'create_item',
@@ -149,7 +157,17 @@ class ItemController extends Controller
 
     public function updateWeb(UpdateItemRequest $request, Item $item)
     {
+        $data = $request->validated();
+
+        if ($request->hasFile('image')) {
+            if ($item->image) {
+                Storage::disk('public')->delete($item->image);
+            }
+            $data['image'] = $request->file('image')->store('items', 'public');
+        }
+
         $oldData = $item->toArray();
+        $item->update($data);
 
         $item->update([
             'name' => $request->name,
@@ -175,6 +193,10 @@ class ItemController extends Controller
 
     public function destroyWeb(Item $item)
     {
+        if ($item->image) {
+            Storage::disk('public')->delete($item->image);
+        }
+
         $itemId = $item->id;
         $itemName = $item->name;
 

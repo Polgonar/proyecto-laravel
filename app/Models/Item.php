@@ -13,6 +13,7 @@ class Item extends Model
         'name',
         'type',
         'slot',
-        'power'
+        'power',
+        'image',
     ];
 }

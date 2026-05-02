@@ -26,6 +26,7 @@ class StoreItemRequest extends FormRequest
             'type'  => ['nullable', 'string', 'in:weapons,armor,consumable'],
             'slot'  => ['nullable', 'string', 'in:weapon,head,body'],
             'power' => ['nullable', 'integer', 'min:0', 'max:1000'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:2048'],
         ];
     }
 }
