@@ -74,7 +74,7 @@ class AuthController extends Controller
         if (auth()->attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->intended('/items')->with('success', 'Login correcto');
+            return redirect()->intended('/')->with('success', 'Login correcto');
         }
 
         return back()->with('error', 'Credenciales incorrectas');
